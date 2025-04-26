@@ -1,5 +1,6 @@
 create database samridhi;
 use samridhi;
+create table studentiddate(authid int(2) not null primary key auto_increment,date date);
 create table user(userid int(4)primary key auto_increment, name varchar(70),facid int(4), role varchar(50),username varchar(50),password varchar(20));
 insert into user values(null,'admin',1001,'admin','admin','YW50YWRtaW5wYXNz');  #antadminpass
 
@@ -7,6 +8,8 @@ create table session(sid int(3)primary key auto_increment,year varchar(20),descr
 ##create table standard(stanid int(3)primary key auto_increment, standard varchar(30),description varchar(50),status varchar(30));
 ##create table section(secid int(3)primary key auto_increment,section varchar(5),status varchar(30),
 ##foreign key(stanid) references standard(stanid));
+
+create table village(villid int(3)not null primary key auto_increment,villagename varchar(50), description varchar(100),status varchar(20));
 
 create table staffcategory(stcatid int(2)primary key auto_increment,category varchar(30),description varchar(100),status varchar(30));
 
