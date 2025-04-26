@@ -1,0 +1,46 @@
+create database samridhi;
+use samridhi;
+create table user(userid int(4)primary key auto_increment, name varchar(70),facid int(4), role varchar(50),username varchar(50),password varchar(20));
+insert into user values(null,'admin',1001,'admin','admin','YW50YWRtaW5wYXNz');  #antadminpass
+
+create table session(sid int(3)primary key auto_increment,year varchar(20),description varchar(30),status varchar(30));
+##create table standard(stanid int(3)primary key auto_increment, standard varchar(30),description varchar(50),status varchar(30));
+##create table section(secid int(3)primary key auto_increment,section varchar(5),status varchar(30),
+##foreign key(stanid) references standard(stanid));
+
+create table staffcategory(stcatid int(2)primary key auto_increment,category varchar(30),description varchar(100),status varchar(30));
+
+create table facdetails(facid int(3)primary key auto_increment,
+stcatid int(2),
+facname varchar(30),
+fimage varchar(200),
+qualification varchar(200),
+dob date,
+gender varchar(7),
+fathername varchar(30),
+mothername varchar(30),
+paddress varchar(200),
+caddress varchar(200),
+pcontactno bigint(11),
+seccontactno bigint(11),
+emercontactno bigint(11),
+emailid varchar(40),
+religion varchar(15),
+aadhar bigint(15),
+pan varchar(10),
+bloodgroup varchar(30),
+description varchar(50),
+doj date,
+previousyearexperience varchar(300),
+bankname varchar(30),
+accountno varchar(30),
+ifsccode varchar(30),
+status varchar(30),
+foreign key(stcatid) references staffcategory(stcatid));
+
+create table classes(clid int(5)primary key not null auto_increment,sid int(3),
+facid int(3),
+classname varchar(60),
+status varchar(15),
+foreign key(sid) references session(sid),foreign key(facid) references facdetails(facid));
+

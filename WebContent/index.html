@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1" charset="utf-8">
+<link rel="icon" type="image/x-icon" href="img/collogo.jpg">
+<link href="portal/css/loginpage.css" rel="stylesheet">
+<title>ANT Matriculation School</title>
+</head>
+<body>
+
+<form action="LoginServlet" method="post">
+  <div class="imgcontainer">
+    <img src="portal/img/collogo.jpg" alt="Avatar" class="avatar">
+  </div>
+
+  <div class="container">
+    <label for="uname"><b>Username</b></label>
+    <input type="text" placeholder="Enter Username" id="uname" name="uname" maxlength="20" required value="">
+<br><br>
+    <label for="psw"><b>Password</b></label>
+    
+    <input type="password" class="form-control" id="pass" name="pass" placeholder="Enter Password" required value="">
+      <br><br>
+    <label for="type"><b>Page</b></label>
+    <select id="type" name="type" required>
+    <option value="">Select any one</option>
+    <option value="admin">Admin</option>
+    <option value="headmaster">Head Master</option>
+    <option value="operator">Operator</option>
+    
+    </select>
+    <br><br>
+    <button type="submit" autofocus="autofocus"><b>Login</b></button>
+    
+  </div>
+
+  <div class="container" style="background-color:#f1f1f1">
+    <button type="reset" class="cancelbtn">Reset</button>
+   </div>
+</form>
+</body>
+</html>
