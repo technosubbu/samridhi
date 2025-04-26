@@ -1,0 +1,2 @@
+# samridhi
+School Information System
