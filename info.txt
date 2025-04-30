@@ -1,10 +1,10 @@
 create database samridhi;
 use samridhi;
 create table studentiddate(authid int(2) not null primary key auto_increment,date date);
-create table user(userid int(4)primary key auto_increment, name varchar(70),facid int(4), role varchar(50),username varchar(50),password varchar(20));
-insert into user values(null,'admin',1001,'admin','admin','YW50YWRtaW5wYXNz');  #antadminpass
+create table user(userid int(4)primary key auto_increment, name varchar(70),type varchar(30),facid int(4), role varchar(50),username varchar(50),password varchar(20));
+insert into user values(null,'admin','ant',1001,'admin','admin','YW50YWRtaW5wYXNz'); #antadminpass
 
-create table session(sid int(3)primary key auto_increment,year varchar(20),description varchar(30),status varchar(30));
+create table academicyear(acadid int(3)primary key auto_increment,academicyear varchar(20),description varchar(30),status varchar(30));
 ##create table standard(stanid int(3)primary key auto_increment, standard varchar(30),description varchar(50),status varchar(30));
 ##create table section(secid int(3)primary key auto_increment,section varchar(5),status varchar(30),
 ##foreign key(stanid) references standard(stanid));
@@ -45,5 +45,5 @@ create table classes(clid int(5)primary key not null auto_increment,sid int(3),
 facid int(3),
 classname varchar(60),
 status varchar(15),
-foreign key(sid) references session(sid),foreign key(facid) references facdetails(facid));
+foreign key(acadid) references academicyear(sid),foreign key(facid) references facdetails(facid));
 

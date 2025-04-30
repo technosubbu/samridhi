@@ -10,11 +10,11 @@
   
   <filter>
     <filter-name>RequestLoggingFilter</filter-name>
-    <filter-class>com.samridhi.ant.controller.filters.RequestLoggingFilter</filter-class>
+    <filter-class>com.samridhi.controller.filters.RequestLoggingFilter</filter-class>
   </filter>
   <filter>
     <filter-name>AuthenticationFilter</filter-name>
-    <filter-class>com.samridhi.ant.controller.filters.AuthenticationFilter</filter-class>
+    <filter-class>com.samridhi.controller.filters.AuthenticationFilter</filter-class>
   </filter>
   <filter-mapping>
     <filter-name>RequestLoggingFilter</filter-name>
@@ -34,5 +34,39 @@
     <url-pattern>/portal/*</url-pattern>
     <dispatcher>REQUEST</dispatcher>
   </filter-mapping>
+  <servlet>
+    <description></description>
+    <display-name>AddAcademicYear</display-name>
+    <servlet-name>AddAcademicYear</servlet-name>
+    <servlet-class>com.samridhi.controller.general.academicyear.AddAcademicYear</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddAcademicYear</servlet-name>
+    <url-pattern>/portal/AddAcademicYear</url-pattern>
+  </servlet-mapping>
+  <error-page>
+    <error-code>404</error-code>
+    <location>/AppExceptionHandler</location>
+  </error-page>
+  <error-page>
+    <error-code>405</error-code>
+    <location>/AppExceptionHandler</location>
+  </error-page>
+  <error-page>
+    <error-code>503</error-code>
+    <location>/AppExceptionHandler</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/AppExceptionHandler</location>
+  </error-page>
+  <error-page>
+    <exception-type>javax.servlet.ServletException</exception-type>
+    <location>/AppExceptionHandler</location>
+  </error-page>
+  <error-page>
+    <exception-type>java.lang.Throwable</exception-type>
+    <location>/AppExceptionHandler</location>
+  </error-page>
   
 </web-app>
