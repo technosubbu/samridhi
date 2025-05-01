@@ -44,6 +44,95 @@
     <servlet-name>AddAcademicYear</servlet-name>
     <url-pattern>/portal/AddAcademicYear</url-pattern>
   </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateAcademicYear</display-name>
+    <servlet-name>UpdateAcademicYear</servlet-name>
+    <servlet-class>com.samridhi.controller.general.academicyear.UpdateAcademicYear</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateAcademicYear</servlet-name>
+    <url-pattern>/portal/UpdateAcademicYear</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteAcademicYear</display-name>
+    <servlet-name>DeleteAcademicYear</servlet-name>
+    <servlet-class>com.samridhi.controller.general.academicyear.DeleteAcademicYear</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteAcademicYear</servlet-name>
+    <url-pattern>/portal/DeleteAcademicYear</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>AddVillageName</display-name>
+    <servlet-name>AddVillageName</servlet-name>
+    <servlet-class>com.samridhi.controller.general.village.AddVillageName</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddVillageName</servlet-name>
+    <url-pattern>/portal/AddVillageName</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateVillageName</display-name>
+    <servlet-name>UpdateVillageName</servlet-name>
+    <servlet-class>com.samridhi.controller.general.village.UpdateVillageName</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateVillageName</servlet-name>
+    <url-pattern>/portal/UpdateVillageName</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteVillageName</display-name>
+    <servlet-name>DeleteVillageName</servlet-name>
+    <servlet-class>com.samridhi.controller.general.village.DeleteVillageName</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteVillageName</servlet-name>
+    <url-pattern>/portal/DeleteVillageName</url-pattern>
+  </servlet-mapping>
+  
+   <servlet>
+    <description></description>
+    <display-name>AddStaffCategory</display-name>
+    <servlet-name>AddStaffCategory</servlet-name>
+    <servlet-class>com.samridhi.controller.general.staffcategory.AddStaffCategory</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AddStaffCategory</servlet-name>
+    <url-pattern>/portal/AddStaffCategory</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>UpdateStaffCategory</display-name>
+    <servlet-name>UpdateStaffCategory</servlet-name>
+    <servlet-class>com.samridhi.controller.general.staffcategory.UpdateStaffCategory</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>UpdateStaffCategory</servlet-name>
+    <url-pattern>/portal/UpdateStaffCategory</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+    <description></description>
+    <display-name>DeleteStaffCategory</display-name>
+    <servlet-name>DeleteStaffCategory</servlet-name>
+    <servlet-class>com.samridhi.controller.general.staffcategory.DeleteStaffCategory</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>DeleteStaffCategory</servlet-name>
+    <url-pattern>/portal/DeleteStaffCategory</url-pattern>
+  </servlet-mapping>
+  
   <error-page>
     <error-code>404</error-code>
     <location>/AppExceptionHandler</location>

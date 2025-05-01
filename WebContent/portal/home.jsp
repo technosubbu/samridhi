@@ -15,8 +15,8 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="java.util.List"%>
 
-<%@page import="com.samridhi.bean.village.VillageBean"%>
-<%@page import="com.samridhi.service.village.VillageService"%>
+<%@page import="com.samridhi.bean.general.academicyear.AcademicyearBean"%>
+<%@page import="com.samridhi.service.general.academicyear.AcademicYearService"%>
 
 <head>
   <meta charset="UTF-8">
@@ -233,20 +233,20 @@ if(cokname==null)
       <li class="nav-item d-none d-sm-inline-block">
         <a href="#" class="nav-link" onclick="javascript:window.location='home.jsp'">Home</a>
       </li>
-      <%-- <% SessionService ss=new SessionService();
-  List<SessionBean> l=ss.getActiveSessionList();
+       <% AcademicYearService ss=new AcademicYearService();
+  List<AcademicyearBean> l=ss.getStatusBasedAcademicYearList("active");
 
-	Iterator<SessionBean> itr=l.listIterator();
+	Iterator<AcademicyearBean> itr=l.listIterator();
 	while(itr.hasNext())
 	{
-		SessionBean sb=(SessionBean)itr.next();
-		activesession=sb.getSession();
-	%> --%>
+		AcademicyearBean sb=(AcademicyearBean)itr.next();
+		activesession=sb.getAcademicyear();
+	%>
       <li class="nav-item d-none d-sm-inline-block">
-        <span class="nav-link"><%-- <%=sb.getSession()%> --%></span>
+        <span class="nav-link" style="color:red"> <h3><%=activesession %></h3></span>
       </li>
-      <%-- <%} 
-                %> --%>
+       <%} 
+                %>
     </ul>
 
     <!-- Right navbar links -->
@@ -325,21 +325,51 @@ if(cokname==null)
                   <p>Settings
                   <i class="nav-icon fas fa-angle-left right"></i></p>
                 </a>
+                
+                
+                <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="fas fa-hand-holding-usd nav-icon"></i>
+                  <p>BASE
+                  <i class="nav-icon fas fa-angle-left right"></i></p>
+                </a>
+                <ul class="nav nav-treeview">
+                <li class="nav-item" id="academicyear">
+                    <a href="#" class="nav-link">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>ACADEMIC YEAR</p>
+                    </a>
+                  </li>
+                 <li class="nav-item" id="villageortown">
+                <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                  <p>VILLAGE/TOWN</p>
+                </a>
+                </li>
+                 <li class="nav-item" id="staffcategory">
+                <a href="#" class="nav-link">
+                    <i class="far fa-circle nav-icon"></i>
+                  <p>STAFF CATEGORY</p>
+                </a>
+                </li>
+                </ul>
+                </ul>
             
-            <ul class="nav nav-treeview">
+            <!-- <ul class="nav nav-treeview">
               <li class="nav-item" id="academicyear">
                 <a href="#" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
                   <p>ACADEMIC YEAR</p>
                 </a>
               </li>
-              <li class="nav-item" id="village">
+              <li class="nav-item" id="villageortown">
                 <a href="#" class="nav-link">
                   <i class="far fa-circle nav-icon"></i>
-                  <p>Village</p>
+                  <p>Town/Village</p>
                 </a>
               </li>  
-            </ul>
+            </ul> -->
           </li>
           
           </ul>
@@ -829,15 +859,14 @@ if(cokname==null)
  <!--  <div id="sidebar-overlay"></div> new overlay for dark mode -->
   
   <footer class="main-footer">
-    <strong>Copyright &copy; 2022-2023 <a href="#">SANSURIYA</a>.</strong>
+    <strong>Copyright &copy; 2025-2026 <a href="#">SANSURIYA</a>.</strong>
     All rights reserved.
     <div class="float-right d-none d-sm-inline-block">
-      <b>Version</b> 4.9.8   
+      <b>Version</b> 0.0.3   
     </div>
     
   </footer>
-
- </div>
+  </div>
 <!-- ./wrapper -->
 
 <!-- jQuery -->

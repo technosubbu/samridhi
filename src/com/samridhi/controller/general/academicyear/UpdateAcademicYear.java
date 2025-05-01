@@ -1,4 +1,4 @@
-package com.logagar.controller.departments;
+package com.samridhi.controller.general.academicyear;
 
 import java.io.IOException;
 
@@ -8,14 +8,14 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 
-import com.logagar.bean.departments.DepartmentsBean;
-import com.logagar.service.departments.DepartmentService;
+import com.samridhi.bean.general.academicyear.AcademicyearBean;
+import com.samridhi.service.general.academicyear.AcademicYearService;
 import org.apache.log4j.Logger;
-public class UpdateDepartmentDetails extends HttpServlet {
+public class UpdateAcademicYear extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
-	final static Logger log = Logger.getLogger(UpdateDepartmentDetails.class);
-    public UpdateDepartmentDetails() {
+	final static Logger log = Logger.getLogger(UpdateAcademicYear.class);
+    public UpdateAcademicYear() {
         super();
       
     }
@@ -24,26 +24,24 @@ public class UpdateDepartmentDetails extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response){
 		
 		
-		String a=request.getParameter("gdepid");
+		String a=request.getParameter("gacadid");
 		String b=request.getParameter("abbrevation");
-		String c=request.getParameter("depcode");
 		String d=request.getParameter("description");
 		String e=request.getParameter("depstatus");
 					
-		DepartmentsBean bb=new DepartmentsBean();
-		bb.setDepid(a);
-		bb.setDepname(b);
+		AcademicyearBean bb=new AcademicyearBean();
+		bb.setAcadid(a);
+		bb.setAcademicyear(b);
 		bb.setDescription(d);
-		bb.setDepcode(c);
 		bb.setStatus(e);
 			
-		DepartmentService bs=new DepartmentService();
-		DepartmentsBean bbean=bs.UpdateDepartmentDetails(bb);
+		AcademicYearService bs=new AcademicYearService();
+		AcademicyearBean bbean=bs.updateAcademicYear(bb);
 	
-		 if(bbean.getDepid()!=null)
+		 if(bbean.getAcadid()!=null)
 		   {
 			  try {
-				response.sendRedirect("departments.jsp?updatemess="+b);
+				response.sendRedirect("academicyear.jsp?updatemess="+b);
 			} catch (IOException e1) {
 				log.info(e1);
 				log.error(e1.getMessage());

@@ -155,7 +155,7 @@ if(delmessage!="" & delmessage !=null)
             <div class="modal-body">
             
               		<div class="form-group">
-                    <label for="acayear">Academic Year</label>
+                    <label for="acayear">Academic Year <span>**</span></label>
                     <input type="text" class="form-control" id="acayear" name="abbre" placeholder="2024-2025" maxlength="20" title="Enter academic Year like 2024-2025, 2025-2026" required value="">
                  	</div>
                  
@@ -165,7 +165,7 @@ if(delmessage!="" & delmessage !=null)
                   	</div> -->
                   
                   	<div class="form-group">
-                    <label for="description">Description</label>
+                    <label for="description">Description <span>**</span></label>
                     <textarea class="form-control" rows="8" id="description" name="description"  placeholder="This is first academic year" maxlength="30" title="Enter Academic year description" required>DESCRIPTION</textarea>
                     </div>
                   
@@ -225,7 +225,7 @@ AcademicyearBean sb=(AcademicyearBean)itr.next();
                       
                       <td><%=sb.getDescription() %></td>
                       <td><span><%=sb.getStatus() %></span></td>
-                      <td><button class="btn btn-info editdep" id="<%=sb.getAcadid() %>" data-toggle="modal" data-target="#updatedept-modal">
+                      <td><button class="btn btn-info updateacayear" id="<%=sb.getAcadid() %>" data-toggle="modal" data-target="#updatedept-modal">
                   <i class="fas fa-edit"></i> update
                 </button>
                 <button class="btn btn-warning delitemvalue" id="<%=sb.getAcadid() %>" onclick="deleteitem(this.id)">
@@ -248,7 +248,7 @@ AcademicyearBean sb=(AcademicyearBean)itr.next();
         
           <div id="updatedept-modal" class="modal fade" data-backdrop="false" tabindex="-1" aria-hidden="true">
              <%
-String acadid=request.getParameter("gdepid"); 
+String acadid=request.getParameter("upacaid"); 
              AcademicYearService cs=new AcademicYearService();
 List<AcademicyearBean> ll=cs.getAcademicYearDetail(acadid);
 Iterator<AcademicyearBean> itr1=ll.listIterator();
@@ -280,7 +280,7 @@ AcademicyearBean cb=(AcademicyearBean)itr1.next();
                   
                   	<div class="form-group">
                     <label for="udescription">Description</label>
-                    <textarea class="form-control" rows="3" id="udescription" name="description"   maxlength="499"  required><%=cb.getDescription() %></textarea>
+                    <textarea class="form-control" rows="3" id="udescription" name="description"   maxlength="29"  required><%=cb.getDescription() %></textarea>
                     </div>
                   
                   <div class="form-group">
