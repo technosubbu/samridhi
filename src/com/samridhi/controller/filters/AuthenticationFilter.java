@@ -14,7 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-@WebFilter("/AuthenticationFilter")
+@WebFilter("/samridhi/*")
 public class AuthenticationFilter implements Filter {
 	final static Logger log = Logger.getLogger(AuthenticationFilter.class);
 	private ServletContext context;
@@ -34,7 +34,7 @@ public class AuthenticationFilter implements Filter {
 		//log.info(uri);
 		HttpSession session = req.getSession(false);
 		//if(session == null && !(uri.endsWith("html") || uri.endsWith("LoginServlet")||uri.endsWith("css") ||uri.endsWith("js")||uri.endsWith("jpg")||uri.endsWith("jsp1")||uri.endsWith("gif")||uri.endsWith("woff")||uri.endsWith("ttf")||uri.endsWith("woff2"))){
-		if(session == null && !(uri.endsWith("html") || uri.endsWith("LoginServlet")||uri.endsWith("css") ||uri.endsWith("js")||uri.endsWith("jpg")||uri.endsWith("jsp1")||uri.endsWith("gif")||uri.endsWith("map")||uri.endsWith("woff")||uri.endsWith("ttf")||uri.endsWith("woff2"))){	
+		if(session == null && !(uri.endsWith("html") || uri.endsWith("LoginServlet")||uri.endsWith("css") ||uri.endsWith("js")||uri.endsWith("jpg")||uri.endsWith("jsp")||uri.endsWith("gif")||uri.endsWith("map")||uri.endsWith("woff")||uri.endsWith("ttf")||uri.endsWith("woff2"))){	
 		this.context.log("Unauthorized access request");
 	
 			//res.sendRedirect(req.getContextPath()+"/index.html");

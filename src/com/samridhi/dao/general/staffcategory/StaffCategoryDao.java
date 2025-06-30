@@ -4,58 +4,136 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 
+
+
+
+
+import org.apache.log4j.Logger;
+
 import com.samridhi.bean.general.staffcategory.StaffCategoryBean;
 import com.samridhi.dao.connection.DbCon;
-
-
-
+import com.samridhi.exception.DaoException;
 public class StaffCategoryDao {
+	private static final long serialVersionUID = 1L;
+	final static Logger log = Logger.getLogger(StaffCategoryDao.class);
+	
 	//create=======================================
-		public StaffCategoryBean create(StaffCategoryBean bb) 
-			{
+		
+	
+	public StaffCategoryBean create(StaffCategoryBean bb) 
+	{
+	Connection c = null;
+    PreparedStatement ps = null;
+    StaffCategoryBean createdBean = new StaffCategoryBean(); // Name it createdBean for clarity
 
-			Connection c = new DbCon().getconnection();
-			PreparedStatement ps = null;
-			StaffCategoryBean bbean=new StaffCategoryBean();
-			
+    try {
+        c = new DbCon().getconnection(); // Get connection
+   
+        String sql = "insert into staffcategory(category,description,status) values(?,?,?)";
+        ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS); // This is key for retrieving auto-generated IDs
+        ps.setString(1, bb.getStaffcategory());
+        ps.setString(2, bb.getDescription());
+        ps.setString(3, bb.getStatus());
+        int affectedRows = ps.executeUpdate();
 
-			try {
-				ps = c.prepareStatement("insert into staffcategory(stcatid,category,description,status) values(?,?,?,?)");
+        if (affectedRows == 0) {
+            //throw new SQLException("Creating baseclass failed, no rows affected.");
+            log.error("Creating Staff Category failed, no rows affected ");
+        }
 
-				ps.setString(1, null);
-				ps.setString(2, bb.getStaffcategory());
-				ps.setString(3, bb.getDescription());
-				ps.setString(4, bb.getStatus());
-				ps.executeUpdate();
-				
-				bbean.setStaffcategory(bb.getStaffcategory());
-				
-				
-			} catch (SQLException e) {
-				
-				e.printStackTrace();
-			}
-			finally{
-				try {
-				DbCon dc=new DbCon();
-				 dc.closeConnection(c);
-				 c.close();
-				 ps.close();
-				  }
-				catch (SQLException e)
-				 {
-				System.out.println("Error"+e);
-				 }
-				 }
-			return bbean;
-	}
+        // Retrieve the auto-generated 'claid'
+        try (ResultSet generatedKeys = ps.getGeneratedKeys()) {
+            if (generatedKeys.next()) {
+                createdBean.setStcatid(String.valueOf(generatedKeys.getInt(1))); // Assuming claid is an int and the first generated key
+            } else {
+                //throw new SQLException("Creating baseclass failed, no ID obtained.");
+            	log.error("Creating Staff Category failed, no ID obtained.");
+            }
+        }
 
-		public StaffCategoryBean get(String yearcode) {
+        createdBean.setStaffcategory(bb.getStaffcategory()); // Set the name from the input bean
+
+    } catch (SQLException e) {
+    	
+        //System.err.println("Database error during baseclass creation: " + e.getMessage()); // Use System.err for errors
+    	log.error("SQL Exception is "+e);
+    	
+    } finally {
+        
+        try {
+            if (ps != null) {
+                ps.close();
+            }
+        } catch (SQLException e) {
+        	log.error("Error closing PreparedStatement: " + e.getMessage());
+        }
+        if (c != null) {
+		    
+		    new DbCon().closeConnection(c);
+		  }
+    }
+    return createdBean;
+}
+	
+	public List<StaffCategoryBean> getAllStaffCategorylist(StaffCategoryBean bb) {
+        List<StaffCategoryBean> baseClasses = new ArrayList<>();
+        StringBuilder sqlBuilder = new StringBuilder("select stcatid,category,description,status from staffcategory");
+        List<String> conditions = new ArrayList<>();
+        List<Object> parameters = new ArrayList<>();
+
+        if (bb != null) {
+            if (bb.getStcatid() != null && !bb.getStcatid().isEmpty()) {
+                conditions.add("stcatid = ?");
+                parameters.add(bb.getStcatid());
+            }
+            if (bb.getStatus() != null && !bb.getStatus().isEmpty()) {
+                conditions.add("status = ?"); // Using LIKE for partial matches
+                parameters.add(bb.getStatus()); // Wildcards for LIKE
+            }
+            if (bb.getStaffcategory() != null && !bb.getStaffcategory().isEmpty()) {
+                conditions.add("category = ?"); // Using LIKE for partial matches
+                parameters.add(bb.getStaffcategory()); // Wildcards for LIKE
+            }
+           /* if (bb.getAreatype() != null && !bb.getAreatype().isEmpty()) {
+                conditions.add("areatype = ?"); // Using LIKE for partial matches
+                parameters.add(bb.getAreatype()); // Wildcards for LIKE
+            }*/
+            
+        	}
+
+        if (!conditions.isEmpty()) {
+            sqlBuilder.append(" where ").append(String.join(" and ", conditions));
+        }
+
+        try (Connection cn = new DbCon().getconnection();
+             PreparedStatement s = cn.prepareStatement(sqlBuilder.toString())) {
+
+            // Set parameters based on the collected list
+            for (int i = 0; i < parameters.size(); i++) {
+                s.setObject(i + 1, parameters.get(i));
+            }
+            try (ResultSet rs = s.executeQuery()) {
+                while (rs.next()) {
+                    StaffCategoryBean currentBb = new StaffCategoryBean();
+                    currentBb.setStcatid(rs.getString("stcatid"));
+                    currentBb.setStaffcategory(rs.getString("category"));
+                    currentBb.setDescription(rs.getString("description"));
+                    currentBb.setStatus(rs.getString("status"));
+                    baseClasses.add(currentBb);
+                }
+            }
+        } catch (SQLException e) {
+            log.error("Error retrieving staff category with filter: " + e.getMessage());
+        }
+        return baseClasses;
+    }
+
+		/*public StaffCategoryBean get(String yearcode) {
 			Connection c=null;
 			StaffCategoryBean bbean=null;
 			PreparedStatement s=null;
@@ -104,10 +182,10 @@ public class StaffCategoryDao {
 				 }
 				return bbean;
 			
-		}
+		}*/
 		
 		//Get all Department List
-				public List<StaffCategoryBean> getStaffcategoryList(StaffCategoryBean bb)
+				/*public List<StaffCategoryBean> getStaffcategoryList(StaffCategoryBean bb)
 				{
 					Connection cn=null;
 					List<StaffCategoryBean> al=new ArrayList<StaffCategoryBean>();
@@ -148,9 +226,9 @@ public class StaffCategoryDao {
 						 }
 						 }
 					return al;
-				}	
+				}*/	
 				
-				public List<StaffCategoryBean> getStatusBasedstaffcategoryNameList(StaffCategoryBean bb)
+				/*public List<StaffCategoryBean> getStatusBasedstaffcategoryNameList(StaffCategoryBean bb)
 				{
 					Connection cn=null;
 					List<StaffCategoryBean> al=new ArrayList<StaffCategoryBean>();
@@ -246,9 +324,9 @@ public class StaffCategoryDao {
 						 }
 						}
 					return list;
-				}
+				}*/
 
-				public StaffCategoryBean updatestaffcategoryName(StaffCategoryBean cb) {
+				/*public StaffCategoryBean updatestaffcategoryName(StaffCategoryBean cb) {
 					Connection c=null;
 					PreparedStatement ps=null;
 				
@@ -292,59 +370,120 @@ public class StaffCategoryDao {
 					 }
 					}
 						return sbean; 
-				}
+				}*/
 				
+	public boolean updatestaffcategoryName(StaffCategoryBean cb) {
 		
-				public StaffCategoryBean deletestaffcategoryName(StaffCategoryBean sb) {
-					 
-					Connection c=null;
-					PreparedStatement ps=null;
-					StaffCategoryBean sbean=null;
-					String stcatid=sb.getStcatid();
-					try {
-						sbean=new StaffCategoryBean();
-						c=new DbCon().getconnection();
-						c.setAutoCommit(false);
-						ps=c.prepareStatement("delete from staffcategory where stcatid=?");
-						ps.setString(1,stcatid);
-						ps.executeUpdate();
-						c.commit();
-						sbean.setStcatid(stcatid);
-						} 
-					catch (SQLException e) {
+		Connection c = null;
+		PreparedStatement ps = null;
+		boolean updateSuccessfulm = false;
+		String stcatid = cb.getStcatid();
+		String cateogry=cb.getStaffcategory();
+		StaffCategoryBean sbean = null;
+		try {
+			sbean = new StaffCategoryBean();
+			c = new DbCon().getconnection();
+			ps = c.prepareStatement("update staffcategory set category=?,description=?,status=? where stcatid=?");
+			c.setAutoCommit(false);
+			ps.setString(1, cb.getStaffcategory());
+			ps.setString(2, cb.getDescription());
+			ps.setString(3, cb.getStatus());
+			ps.setString(4, stcatid);
+			int rowsAffected=ps.executeUpdate();
+			if (rowsAffected > 0) {
+				updateSuccessfulm=true;
+				
+				c.commit();
+				sbean.setStaffcategory(cb.getStaffcategory());
+				}
+			else {
+                c.rollback(); 
+                updateSuccessfulm=false;
+                 }
+		} catch (SQLException e) {
+            log.error("SQL Error during staff category details update for id: " + cateogry, e);
+            try {
+                if (c != null && !c.isClosed()) {
+                    log.info("Attempting rollback for staff category details: " + cateogry);
+                    c.rollback();
+                }
+            } catch (SQLException rollbackEx) {
+                log.error("Error during rollback for staff category details id: " + cateogry, rollbackEx);
+            }
+            // Wrap the SQLException in a custom DAO exception and re-throw it
+            throw new DaoException("Database error occurred while updating staff category details for ID: " + cateogry, e);
 
-						e.printStackTrace();
-						try{
-							c.rollback();
-						}
-						catch(SQLException e1)
-						{
-							System.out.println(e1.getMessage());
-						}
-					}
-					
-					finally{
-						
-						DbCon dc=new DbCon();
-						 dc.closeConnection(c);
-					try{
-						 ps.close();
-						 c.close();
-						  }
-						catch (SQLException e)
-						 {
-						System.out.println("Error"+e);	 
-						 }
-					}
-					return sbean;
-					}
+       
+			}finally {
+			    new DbCon().closeConnection(c);
+			        
+				}
+		return updateSuccessfulm;
+		}
+	
+	
+		
+				public boolean deletestaffcategoryName(StaffCategoryBean sb) {
+			        boolean deletionSuccessful = false; // Initialize status to false
+			        Connection connection = new DbCon().getconnection();
+			        String stcatid = sb.getStcatid();
+			        int rowsAffected = 0;
+
+			        // Basic validation for the ID
+			        if (stcatid == null || stcatid.trim().isEmpty()) {
+			            log.warn("DAO: Attempt to delete staff category with null or empty ID. Returning false.");
+			            // No exception thrown, just log and return false
+			            return false;
+			        }
+
+			        // Use try-with-resources for automatic closing of Connection and PreparedStatement
+			        try (
+			             PreparedStatement ps = connection.prepareStatement("delete from staffcategory where stcatid = ?")) {
+
+			            connection.setAutoCommit(false); // Start transaction
+
+			            ps.setString(1, stcatid);
+			            rowsAffected = ps.executeUpdate(); // Execute delete
+
+			            if (rowsAffected > 0) {
+			                connection.commit(); // Commit transaction if successful
+			                log.info("DAO: Successfully deleted StaffCategory with ID: " + stcatid);
+			                deletionSuccessful = true; // Set flag to true on success
+			            } else {
+			                connection.rollback(); // Rollback if no rows were affected (ID not found)
+			                log.warn("DAO: No StaffCategory found with ID: " + stcatid + " for deletion. Rolling back and returning false.");
+			                // deletionSuccessful remains false
+			            }
+
+			        } catch (SQLException e) {
+			            // Log the SQL exception details
+			            log.error("DAO: Database error during deletion of StaffCategory with ID: " + stcatid + ". Error: " + e.getMessage(), e);
+			            try {
+			                // Attempt rollback on error
+			                if (e.getSQLState() != null && connection != null && !connection.getAutoCommit()) {
+			                     connection.rollback();
+			                }
+			            } catch (SQLException rollbackEx) {
+			                log.error("DAO: Error during rollback after failed deletion of StaffCategory with ID: " + stcatid + ". Error: " + rollbackEx.getMessage(), rollbackEx);
+			            }
+			            // deletionSuccessful remains false
+			        } catch (Exception e) {
+			            // Catch any other unexpected exceptions
+			            log.error("DAO: An unexpected error occurred while deleting StaffCategory with ID: " + stcatid + ". Error: " + e.getMessage(), e);
+			            // deletionSuccessful remains false
+			        }
+
+			        return deletionSuccessful; // Return the final status
+			    }
+			
 
 				
 				
 				//Get staff basic details List
 				
-				/*public List<StaffCategoryBean> getEmpCodeIncre(StaffCategoryBean bb)
+				public List<StaffCategoryBean> getStaffCodeIncre(StaffCategoryBean bb)
 				{
+					String staffcategory;
 					StaffCategoryBean db1=null;
 					Connection cn=null;
 					List<StaffCategoryBean> al=new ArrayList<StaffCategoryBean>();
@@ -357,7 +496,7 @@ public class StaffCategoryDao {
 						cn=new DbCon().getconnection();
 						cn.setAutoCommit(false);
 												
-						s = cn.prepareStatement("select stcatid,staffcategory,depcode from staffcategory where stcatid=?");
+						s = cn.prepareStatement("select stcatid,category from staffcategory where stcatid=?");
 						s.setString(1, bb.getStcatid());
 						rs = s.executeQuery();
 						cn.commit();
@@ -365,21 +504,37 @@ public class StaffCategoryDao {
 						{
 							bb=new StaffCategoryBean();
 							db1=new StaffCategoryBean();
-							bb.setDepcode(rs.getString("depcode"));
+							bb.setStaffcategory(rs.getString("category"));
+							String gstafcat=bb.getStaffcategory();
+							//System.out.println(gstafcat);
+							if(gstafcat.equals("TEACHING"))
+							{
+								staffcategory="TE";
+							}
+							else if(gstafcat.equals("NON TEACHING"))
+							{
+								staffcategory="NT";
+							}
+							else
+							{
+								staffcategory="ERROR";
+							}
+								
+							//System.out.println(staffcategory+" choosed");
 							//s1=cn.prepareStatement("select empcode from employee where empid=(select max(empid) FROM employee) and empcode like ?"); 
 							//CAST(REPLACE(empcode, 'LAMO', '') AS UNSIGNED) DESC
 						
-							s1=cn.prepareStatement("select empcode from employee where empcode like ? order by empid desc limit 1");
-							String empcode=bb.getDepcode();
+							s1=cn.prepareStatement("select staffcode from staffdetails where staffcode like ? order by staffid desc limit 1");
+							String staffcode=staffcategory;
 							//System.out.println("value1=:"+empcode);
-							s1.setString(1, empcode+"%");
+							s1.setString(1, staffcode+"%");
 							rs1=s1.executeQuery();
 							
 							if (!rs1.isBeforeFirst() ) {    
 							    //System.out.println("No data"); 
 							    int intvalue=1;
-							    String empvalueinc=empcode+intvalue;
-							    db1.setDepcode(empvalueinc);
+							    String empvalueinc=staffcode+intvalue;
+							    db1.setStaffcode(empvalueinc);
 							}
 							else
 							{
@@ -387,20 +542,20 @@ public class StaffCategoryDao {
 							while(rs1.next())
 							{
 								
-								db1.setDepcode(rs1.getString("empcode"));
+								db1.setStaffcode(rs1.getString("staffcode"));
 								//System.out.println("emp code"+db1.getDepcode());
-								String emp=db1.getDepcode();
+								String emp=db1.getStaffcode();
 								String[] part=emp.split("(?<=\\D)(?=\\d)");
 								
 								String empchar=part[0];
-								//System.out.println("part 0"+empchar);
+								//System.out.println("part 0 "+empchar);
 								int getvalue=Integer.parseInt(part[1]);
-								//System.out.println("part 1"+getvalue);
+								//System.out.println("part 1 "+getvalue);
 								int invalue=getvalue+1;
 								//System.out.println(empchar+invalue);
-							String finalempcode=empchar+invalue;
+								String finalempcode=empchar+invalue;
 							
-							db1.setDepcode(finalempcode);
+								db1.setStaffcode(finalempcode);
 							
 							
 							
@@ -432,6 +587,7 @@ public class StaffCategoryDao {
 						 cn.close();
 						 s.close();
 						 rs.close();
+						 rs1.close();
 						  }
 						catch (SQLException e)
 						 {
@@ -439,7 +595,7 @@ public class StaffCategoryDao {
 						 }
 						 }
 					return al;
-				}*/
+				}
 				
 				
 				public int getActivestaffcategoryNameCount(StaffCategoryBean tb)

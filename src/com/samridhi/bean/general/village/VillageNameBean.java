@@ -4,9 +4,16 @@ public class VillageNameBean {
 	
 private String villid;
 private String villagename;
+private String areatype;
 private String description;
 private String status;
 
+public String getAreatype() {
+	return areatype;
+}
+public void setAreatype(String areatype) {
+	this.areatype = areatype;
+}
 public String getVillid() {
 	return villid;
 }

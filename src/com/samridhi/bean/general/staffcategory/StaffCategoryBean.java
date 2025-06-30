@@ -4,6 +4,7 @@ public class StaffCategoryBean {
 	
 private String stcatid;
 private String staffcategory;
+private String staffcode;
 private String description;
 private String status;
 
@@ -30,6 +31,12 @@ public String getStatus() {
 }
 public void setStatus(String status) {
 	this.status = status;
+}
+public String getStaffcode() {
+	return staffcode;
+}
+public void setStaffcode(String staffcode) {
+	this.staffcode = staffcode;
 }
 
 

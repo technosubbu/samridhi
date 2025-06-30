@@ -1,7 +1,3 @@
-/*Avoid multiple logins
- * 
- * https://www.programmersought.com/article/90992319193/
-*/
 package com.samridhi.controller.session;
 
 import java.io.IOException;
@@ -18,7 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import com.samridhi.bean.authentication.AuthTable;
+import com.samridhi.bean.authentication.AuthTable; // Unsure of its exact purpose for multi-login prevention
 import com.samridhi.bean.usrmgmt.LoginBean;
 import com.samridhi.controller.cryptTool.CryptUtil;
 import com.samridhi.service.usermgmt.UserMgmt;
@@ -26,232 +22,132 @@ import org.apache.log4j.Logger;
 
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-	/*private final String user = "admin";
-	private final String password = "admin";*/
-	final static Logger log = Logger.getLogger(LoginServlet.class);
+    private static final long serialVersionUID = 1L;
+    final static Logger log = Logger.getLogger(LoginServlet.class);
 
-	protected void doPost(HttpServletRequest request,
-			HttpServletResponse response){
-		
-		//date value insert into db for authentication
-		String formatdate="yyyy/MM/dd";
-		DateTimeFormatter dtf=DateTimeFormatter.ofPattern(formatdate);
-		LocalDateTime now=LocalDateTime.now();
-		//System.out.println(dtf.format(now));
-		String datevalue=dtf.format(now);
-		int value=0;
-		LoginBean lb=new LoginBean();
-		LoginBean getlb=null;
-		AuthTable at=new AuthTable();
-		UserMgmt um=new UserMgmt();
-		AuthTable at1=new AuthTable();
-		
-		at=um.getAuthList(); //
-		
-		
-		String authid="0";
-		authid=at.getAuthid();
-		System.out.println("get DB last record authid  "+authid);
-		if(authid!=null)
-		{
-		value=Integer.parseInt(authid);
-		}
-		else
-		{
-			value=0;
-		}
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-		//user name and password get values
-		
-		String uservalidate="error";
-		
-		String username=null;
-		String depcode=null;
-		//String facid=null;
-		
-		String user = request.getParameter("uname");
-		//System.out.println(user);
-		String password = request.getParameter("pass");
-		String type=request.getParameter("type");
-		
-		//System.out.println(user+password+type);
-		
-		password=CryptUtil.encode(password);
-	
-		
-		//String dept=request.getParameter("department");
-		
-		
-		lb.setUsername(user);
-		lb.setPassword(password);
-		lb.setType(type);
-		//lb.setDepartment(dept);
-		
-		
-		getlb=um.getUserDetail(lb);
-		//username=getlb.getUsername();
-	//	facid=getlb.getFacid();
-	
-		//System.out.println("value "+user+" ,"+getlb.getType());
-		
-		if(authid==null || authid.equals(null) || value<=90)
-		{
-			
-			//System.out.println("if part authid is null");
-			at.setDatevalue(datevalue);
-			at1=um.createNewAuthentication(at);
-			
-			if(getlb!=null)
-			{
-				//System.out.println("getlb is not equalto null");
-				username=getlb.getUsername();
-				//facid=getlb.getFacid();
-				uservalidate=getlb.getType();
-				//System.out.println();
-			//facid=getlb.getFacid();
-			}
-			//System.out.println(uservalidate+" This is user role");
-			if(uservalidate=="error" || uservalidate.equals(null)||uservalidate==null||uservalidate.equals("error"))
-			{
-				RequestDispatcher rd = getServletContext().getRequestDispatcher("/index.html");
-				PrintWriter out;
-				try {
-					out = response.getWriter();
-					out.println("<script language='Javascript'>");
-					out.println("alert('Please Check your values in clear')");
-					out.println("</script>"); 
-				
-					rd.include(request, response);
-				} catch (ServletException | IOException e) {
-					log.info(e);
-					log.error(e.getMessage());
-					e.printStackTrace();
-				}
-			}
-			if(uservalidate.equals("ant"))
-				{	
-				HttpSession session = request.getSession();
-				session.setAttribute("uname", user);
-				//setting session to expiry in 30 mins
-				session.setMaxInactiveInterval(-1);
-				Cookie userName = new Cookie("cookiename", user);
-				userName.setMaxAge(-1);
-				response.addCookie(userName);
-				//System.out.println("this page Login servlet");
-				try {
-					response.sendRedirect(request.getContextPath()+"/portal/home.jsp");
-				} catch (IOException e) {
-					log.info(e);
-					log.error(e.getMessage());
-					e.printStackTrace();
-				}
-				
-			}
-					else if(uservalidate.equals("accounts"))
-					{
-						//depcode=getlb.getDepcode();
-						//System.out.println(depcode);
-						HttpSession session = request.getSession();
-						session.setAttribute("uname", user);
-						session.setAttribute("username", username);
-						//session.setAttribute("facid", facid);
-						session.setAttribute("depcode", depcode);
-						//setting session to expiry in 30 mins
-						session.setMaxInactiveInterval(60*60*24);
-						Cookie userName = new Cookie("cookiename", user);
-						userName.setMaxAge(15*60);
-						response.addCookie(userName);
-						//System.out.println("this page Login servlet");
-						try {
-							response.sendRedirect(request.getContextPath()+"/portal/acchome.jsp");
-						} catch (IOException e) {
-							log.info(e);
-							log.error(e.getMessage());
-							e.printStackTrace();
-						}
-				}
-			
-					else if(uservalidate.equals("inventory"))
-					{
-						//depcode=getlb.getDepcode();
-						//System.out.println(depcode);
-						HttpSession session = request.getSession();
-						session.setAttribute("uname", user);
-						session.setAttribute("username", username);
-						//session.setAttribute("facid", facid);
-						session.setAttribute("depcode", depcode);
-						//setting session to expiry in 30 mins
-						session.setMaxInactiveInterval(60*60*24);
-						Cookie userName = new Cookie("cookiename", user);
-						userName.setMaxAge(15*60);
-						response.addCookie(userName);
-						//System.out.println("this page Login servlet");
-						try {
-							response.sendRedirect(request.getContextPath()+"/portal/invhome.jsp");
-						} catch (IOException e) {
-							log.info(e);
-							log.error(e.getMessage());
-							e.printStackTrace();
-						}
-				}
-			
-					else if(uservalidate.equals("stock"))
-					{
-						
-						HttpSession session = request.getSession();
-						session.setAttribute("uname", user);
-						session.setAttribute("username", username);
-						//session.setAttribute("facid", facid);
-						session.setAttribute("depcode", depcode);
-						//setting session to expiry in 30 mins
-						session.setMaxInactiveInterval(60*60*24);
-						Cookie userName = new Cookie("cookiename", user);
-						userName.setMaxAge(15*60);
-						response.addCookie(userName);
-						//System.out.println("this page Login servlet");
-						try {
-							response.sendRedirect(request.getContextPath()+"/portal/stockhome.jsp");
-						} catch (IOException e) {
-							log.info(e);
-							log.error(e.getMessage());
-							e.printStackTrace();
-						}
-				}
-			
-					else{
-				RequestDispatcher rd = getServletContext().getRequestDispatcher("/index.html");
-				PrintWriter out;
-				try {
-					out = response.getWriter();
-					out.println("<script language='Javascript'>");
-					out.println("alert('Please Check your values in clear')");
-					out.println("</script>"); 
-					rd.include(request, response);
-				} catch (ServletException | IOException e) {
-					log.info(e);
-					log.error(e.getMessage());
-					e.printStackTrace();
-				}
-					}
-			}
-		else
-			{
-				//System.out.println("date else part");
-				RequestDispatcher rd = getServletContext().getRequestDispatcher("/index.html");
-				PrintWriter out;
-				try {
-					out = response.getWriter();
-					out.println("<script language='Javascript'>");
-					out.println("alert('Please Check your values in clear')");
-					out.println("</script>"); 
-				
-					rd.include(request, response);
-				} catch (ServletException | IOException e) {
-					log.info(e);
-					log.error(e.getMessage());
-					e.printStackTrace();
-				}
-				}
-				}
-			}
+        // --- Date value for AuthTable (Purpose still unclear for multi-login prevention) ---
+        String formatdate = "yyyy/MM/dd";
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern(formatdate);
+        LocalDateTime now = LocalDateTime.now();
+        String datevalue = dtf.format(now);
+
+        UserMgmt um = new UserMgmt();
+        LoginBean lb = new LoginBean();
+        LoginBean authenticatedUser = null; // Renamed for clarity
+
+        // --- AuthTable logic (Needs re-evaluation for "avoid multiple logins") ---
+        AuthTable authTableRecord = um.getAuthList(); // Gets last record
+        int authIdValue = 0;
+        if (authTableRecord != null && authTableRecord.getAuthid() != null) {
+            try {
+                authIdValue = Integer.parseInt(authTableRecord.getAuthid());
+            } catch (NumberFormatException e) {
+                log.error("Error parsing authid: " + authTableRecord.getAuthid(), e);
+                // Handle invalid authid (e.g., set to 0 or block login)
+            }
+        }
+        else
+        {
+        	authIdValue=0;
+        }
+
+        // This condition appears to be a global daily auth limit, not user-specific multi-login prevention
+        // If authIdValue is > 90, it will always fail login. This is likely not desired.
+        // It's blocking ALL logins if the "authid" from the last record exceeds 90.
+        boolean allowLoginBasedOnAuthTable = (authTableRecord == null || authIdValue <= 90);
+
+        if (!allowLoginBasedOnAuthTable) {
+            sendErrorAlertAndRedirect(request, response, "System login limit reached or configuration error.");
+            return; // Stop processing
+        }
+
+        // Update AuthTable (if allowed by the 'value <= 90' condition)
+        // This implies that each login attempt, regardless of success, creates an AuthTable entry
+        // This might be okay for tracking, but not for preventing concurrent user logins.
+        AuthTable newAuthEntry = new AuthTable();
+        newAuthEntry.setDatevalue(datevalue);
+        um.createNewAuthentication(newAuthEntry); // Assuming this increments/tracks daily logins
+
+        // --- User name and password get values ---
+        String user = request.getParameter("uname");
+        String password = request.getParameter("pass");
+        String type = request.getParameter("type");
+
+        // Hash password securely (ensure CryptUtil uses a strong, one-way hash like bcrypt)
+        String hashedPassword = CryptUtil.encode(password);
+
+        lb.setUsername(user);
+        lb.setPassword(hashedPassword);
+        lb.setType(type);
+
+        // Authenticate user
+        authenticatedUser = um.getUserDetail(lb);
+
+        if (authenticatedUser == null) {
+            sendErrorAlertAndRedirect(request, response, "Invalid Username or Password. Please try again.");
+            return; // Stop processing
+        }
+
+        // --- Successful Authentication ---
+        String userRole = authenticatedUser.getType(); // Use the type from the authenticated user bean
+        String actualUsername = authenticatedUser.getUsername(); // Use the username from the authenticated user bean
+        //String departmentCode = authenticatedUser.getDepcode(); // Assuming this field exists and is populated
+
+        // --- Session Management ---
+        HttpSession session = request.getSession(true); // Create new session if none, or get existing
+        session.setAttribute("uname", user); // The input username
+        session.setAttribute("username", actualUsername); // The username from the DB (could be same as 'user')
+        //session.setAttribute("depcode", departmentCode); // Set the actual department code
+
+        // Set session timeout (e.g., 30 minutes, or longer for admin but not indefinitely)
+        // For security, avoid -1 unless explicitly required and understood for non-browser clients.
+        // A common default is 30 minutes, 60*60*2 for 2 hours, etc.
+        session.setMaxInactiveInterval(30 * 60); // 30 minutes
+
+        // --- Cookie Management ---
+        Cookie userNameCookie = new Cookie("cookiename", actualUsername);
+        userNameCookie.setMaxAge(15 * 60); // 15 minutes cookie life
+        userNameCookie.setHttpOnly(true); // Prevents JavaScript access to the cookie (important for security)
+        // userNameCookie.setSecure(true); // Uncomment if your application is always accessed via HTTPS
+        response.addCookie(userNameCookie);
+
+        // --- Redirect based on User Role ---
+        String redirectPath;
+        switch (userRole) {
+            case "ant":
+                session.setMaxInactiveInterval(-1); // STILL NOT RECOMMENDED FOR WEB APPS
+                redirectPath = "/portal/home.jsp";
+                break;
+            case "accounts":
+                redirectPath = "/portal/acchome.jsp";
+                break;
+            case "inventory":
+                redirectPath = "/portal/invhome.jsp";
+                break;
+            case "stock":
+                redirectPath = "/portal/stockhome.jsp";
+                break;
+            default:
+                // Fallback for unknown role
+                sendErrorAlertAndRedirect(request, response, "Unknown user role. Contact administrator.");
+                return;
+        }
+
+        //response.sendRedirect(request.getContextPath() + redirectPath);
+        RequestDispatcher rd = request.getRequestDispatcher("/WEB-INF/portal/home.jsp"); // NEW PATH
+        rd.forward(request, response);
+    }
+
+    // Helper method for error alerts and redirects
+    private void sendErrorAlertAndRedirect(HttpServletRequest request, HttpServletResponse response, String message) throws ServletException, IOException {
+        RequestDispatcher rd = getServletContext().getRequestDispatcher("/index.html");
+        response.setContentType("text/html"); // Ensure content type is set for script
+        PrintWriter out = response.getWriter();
+        out.println("<script>");
+        out.println("alert('" + message.replace("'", "\\'") + "');"); // Sanitize message for JS
+        out.println("</script>");
+        rd.include(request, response);
+    }
+}

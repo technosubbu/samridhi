@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import org.apache.log4j.Logger;
 
 public class DbCon {
+	private static final long serialVersionUID = 1L;
 	final static Logger log = Logger.getLogger(DbCon.class);
 	
 		public Connection getconnection()
@@ -22,7 +23,7 @@ public class DbCon {
 			}
 			
 			try {
-				String uniCode="useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&useSSL=false";
+				String uniCode="useUnicode=true&allowPublicKeyRetrieval=true&characterEncoding=utf8&useSSL=false";
 				c=DriverManager.getConnection("jdbc:mysql://localhost:3306/samridhi?"+uniCode,"root","admin123*");//3309
 			} catch (SQLException e) {
 				//printSQLException(e);
@@ -30,18 +31,7 @@ public class DbCon {
 				log.error(e.getMessage());
 				//e.printStackTrace();
 			}
-			/*finally{
-				try {
-				if(c!=null)
-				{
-				 c.close();
-				}
-				  }
-				catch (SQLException e)
-				 {
-				System.out.println("Error"+e);
-				 }
-				 }*/
+			
 			return c;
 		
 			}
@@ -63,21 +53,20 @@ public class DbCon {
 		                }
 		            }
 		}
-		}
-		public void closeConnection(Connection cn) {
-			try {
-				if(cn!=null)
-				{
-					cn.close();	
-				}
-				
-			} catch (SQLException e) {
-				
-				log.error(e.getMessage());
-			}
-			
+			 
+			 
 		}
 		
+		public void closeConnection(Connection cn) {
+	        if (cn != null) {
+	            try {
+	                cn.close();
+	                log.info("Database connection closed successfully.");
+	            } catch (SQLException e) {
+	                log.error("Error closing the database connection: " + e.getMessage(), e);
+	            }
+	        }
+	    }
 		
 		
 	}

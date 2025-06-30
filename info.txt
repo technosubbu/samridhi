@@ -5,45 +5,27 @@ create table user(userid int(4)primary key auto_increment, name varchar(70),type
 insert into user values(null,'admin','ant',1001,'admin','admin','YW50YWRtaW5wYXNz'); #antadminpass
 
 create table academicyear(acadid int(3)primary key auto_increment,academicyear varchar(20),description varchar(30),status varchar(30));
-##create table standard(stanid int(3)primary key auto_increment, standard varchar(30),description varchar(50),status varchar(30));
-##create table section(secid int(3)primary key auto_increment,section varchar(5),status varchar(30),
-##foreign key(stanid) references standard(stanid));
 
-create table village(villid int(3)not null primary key auto_increment,villagename varchar(200), description varchar(100),status varchar(20));
+create table village(villid int(3)not null primary key auto_increment,villagename varchar(200),areatype varchar(200), description varchar(100),status varchar(20));
 
 create table staffcategory(stcatid int(2)primary key auto_increment,category varchar(30),description varchar(100),status varchar(30));
 
-create table facdetails(facid int(3)primary key auto_increment,
-stcatid int(2),
-facname varchar(30),
-fimage varchar(200),
-qualification varchar(200),
-dob date,
-gender varchar(7),
-fathername varchar(30),
-mothername varchar(30),
-paddress varchar(200),
-caddress varchar(200),
-pcontactno bigint(11),
-seccontactno bigint(11),
-emercontactno bigint(11),
-emailid varchar(40),
-religion varchar(15),
-aadhar bigint(15),
-pan varchar(10),
-bloodgroup varchar(30),
-description varchar(50),
-doj date,
-previousyearexperience varchar(300),
-bankname varchar(30),
-accountno varchar(30),
-ifsccode varchar(30),
-status varchar(30),
-foreign key(stcatid) references staffcategory(stcatid));
+create table staffdetails(staffid int(3)primary key auto_increment,stcatid int(2),villid int(3),
+staffcode varchar(200) ,staffname varchar(300),staffphoto varchar(600),dateofbirth date,gender varchar(20),
+fathername varchar(200), mothername varchar(200),
+maritalstatus varchar(30), spousename varchar(100),bloodgroup varchar(30),staffcontactno varchar(20),
+stafsecondaryno varchar(20), corresaddress varchar(300),permanentaddress varchar(300),
+dateofjoin date, dateofquit date, aadhaarno varchar(20),
+pan varchar(20), accholdername varchar(200), bankname varchar(200), ifsccode varchar(20),
+accountno varchar(30),status varchar(30),
+foreign key(stcatid) references staffcategory(stcatid),
+foreign key(villid) references village(villid));
 
-create table classes(clid int(5)primary key not null auto_increment,sid int(3),
-facid int(3),
-classname varchar(60),
-status varchar(15),
-foreign key(acadid) references academicyear(sid),foreign key(facid) references facdetails(facid));
+create table baseclasses(claid int(5)primary key not null auto_increment,baseclassname varchar(60));
+
+create table classacademic(setclaid int(5)primary key not null auto_increment,acadid int(3),
+staffid int(3),claid int(5),status varchar(15),
+foreign key(acadid) references academicyear(acadid),foreign key(staffid) references staffdetails(staffid),
+foreign key(claid) references baseclasses(claid));
+
 
